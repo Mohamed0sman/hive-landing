@@ -5,6 +5,7 @@ import { useScrollReveal } from './hooks/useScrollReveal';
 
 import { Nav }    from './components/Nav/Nav';
 import { Footer } from './components/Footer/Footer';
+import { TweaksPanel } from './components/TweaksPanel/TweaksPanel';
 
 import { Home }             from './pages/Home';
 import { ProductsPage }     from './pages/ProductsPage';
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="*"             element={<Home />} />
       </Routes>
       <Footer />
+      <TweaksPanel />
     </>
   );
 }

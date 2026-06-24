@@ -2,7 +2,7 @@
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
   display: flex; align-items: center; justify-content: space-between;
   padding: 20px 56px;
-  border-bottom: 1px solid rgba(0,200,255,.08);
+  border-bottom: 1px solid rgba(var(--tw-rgb), .08);
   background: rgba(5,5,5,.92);
   backdrop-filter: blur(18px);
   transition: all .3s;
@@ -11,7 +11,7 @@
   background: rgba(2,2,2,.98);
   backdrop-filter: blur(24px);
   padding: 12px 56px;
-  border-color: rgba(0,200,255,.15);
+  border-color: rgba(var(--tw-rgb), .15);
 }
 
 .brand {
@@ -19,7 +19,7 @@
 }
 .brand img {
   width: 58px; height: 58px; object-fit: contain;
-  filter: drop-shadow(0 0 14px rgba(0,200,255,.75));
+  filter: drop-shadow(0 0 14px rgba(var(--tw-rgb), .75));
 }
 .brand span {
   font-family: var(--font-display); font-weight: 900; font-size: 28px;
@@ -37,13 +37,13 @@
 }
 .links a:hover {
   color: var(--cyan);
-  background: rgba(0,200,255,.09);
-  box-shadow: 0 0 0 1px rgba(0,200,255,.15);
+  background: rgba(var(--tw-rgb), .09);
+  box-shadow: 0 0 0 1px rgba(var(--tw-rgb), .15);
 }
 .links a.active {
   color: var(--cyan);
-  background: rgba(0,200,255,.12);
-  box-shadow: 0 0 0 1px rgba(0,200,255,.22);
+  background: rgba(var(--tw-rgb), .12);
+  box-shadow: 0 0 0 1px rgba(var(--tw-rgb), .22);
 }
 
 .status {
@@ -51,3 +51,99 @@
   font-family: var(--font-mono); font-size: 10px;
   letter-spacing: .14em; color: var(--green); text-transform: uppercase;
 }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 22px;
+  height: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 210;
+}
+
+.hamburgerLine {
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.mobileStatus {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .nav {
+    padding: 16px 24px;
+  }
+  .nav.scrolled {
+    padding: 12px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  .status {
+    display: none;
+  }
+  .links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(3, 8, 16, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 200;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+    pointer-events: none;
+    padding: 0;
+    margin: 0;
+  }
+  .linksOpen {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .links a {
+    font-size: 18px;
+    padding: 12px 32px;
+    display: block;
+    text-align: center;
+  }
+  .mobileStatus {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-top: 24px;
+  }
+
+  /* Hamburger animations when open */
+  .open .hamburgerLine:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .open .hamburgerLine:nth-child(2) {
+    opacity: 0;
+  }
+  .open .hamburgerLine:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+

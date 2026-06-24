@@ -1,8 +1,8 @@
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   makeInitialState, tick, makePayload,
   PROTOCOLS, PROTO_COLORS,
-  type LogEntry, type Protocol, type SimState,
+  type Protocol, type SimState,
 } from '../../lib/siemSimulation';
 import styles from './SiemDemo.module.css';
 
@@ -25,6 +25,7 @@ export function SiemDemo() {
   const [speed, setSpeed] = useState(1000);
   const [paused, setPaused] = useState(false);
   const [selId, setSelId] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const ivRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -32,6 +33,12 @@ export function SiemDemo() {
     if (!paused) ivRef.current = setInterval(() => setState(s => tick(s)), speed);
     return () => { if (ivRef.current) clearInterval(ivRef.current); };
   }, [speed, paused]);
+
+  const copyToClipboard = (txt: string) => {
+    navigator.clipboard.writeText(txt);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   const logs = filter === 'ALL' ? state.logs : state.logs.filter(l => l.p === filter);
   const tot = Object.values(state.counts).reduce((a, b) => a + b, 0) || 1;
@@ -193,7 +200,17 @@ export function SiemDemo() {
             </div>
             {/* Inspector */}
             <div className={`${styles.panel} ${styles.inspector}`}>
-              <div className={styles.panelTitle}>Payload Inspector</div>
+              <div className={styles.panelHeaderRow}>
+                <div className={styles.panelTitle} style={{ marginBottom: 0 }}>Payload Inspector</div>
+                {selected && (
+                  <button 
+                    className={styles.copyBtn}
+                    onClick={() => copyToClipboard(JSON.stringify(makePayload(selected), null, 2))}
+                  >
+                    {copied ? 'Copied!' : 'Copy JSON'}
+                  </button>
+                )}
+              </div>
               {selected
                 ? <pre className={styles.jsonPre} dangerouslySetInnerHTML={{ __html: colorJSON(JSON.stringify(makePayload(selected), null, 2)) }} />
                 : <div className={styles.empty}>Click any log entry to inspect its JSON payload</div>

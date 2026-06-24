@@ -34,6 +34,11 @@
   position: relative;
   width: 148px;
   height: 148px;
+  transition: filter 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.slotWrap:hover {
+  filter: drop-shadow(0 0 12px rgba(0, 200, 255, 0.65));
+  transform: translateY(-4px);
 }
 .glowRing {
   position: absolute;
@@ -44,13 +49,13 @@
   transition: background 0.3s;
 }
 .slotWrap:hover .glowRing {
-  background: rgba(0, 200, 255, 0.85);
+  background: rgba(0, 200, 255, 0.95);
+}
+.memberFemale .slotWrap:hover {
+  filter: drop-shadow(0 0 12px rgba(255, 100, 200, 0.8));
 }
 .memberFemale .slotWrap:hover .glowRing {
   background: rgba(255, 100, 200, 1);
-  box-shadow:
-    0 0 30px rgba(255, 100, 200, 0.8),
-    inset 0 0 20px rgba(255, 100, 200, 0.4);
 }
 .photo {
   width: 148px;
@@ -82,15 +87,6 @@
 /* Female member styling */
 .memberFemale .glowRing {
   background: rgba(255, 100, 200, 0.55);
-  transition:
-    background 0.3s,
-    box-shadow 0.3s;
-}
-.memberFemale .glowRing:hover {
-  background: rgba(255, 100, 200, 1);
-  box-shadow:
-    0 0 30px rgba(255, 100, 200, 0.8),
-    inset 0 0 20px rgba(255, 100, 200, 0.4);
 }
 
 /* stagger animation (driven by .reveal → .in on the grid) */
@@ -111,3 +107,10 @@
     transform: translateY(0);
   }
 }
+
+@media (max-width: 991px) {
+  .team {
+    padding: 72px 24px;
+  }
+}
+

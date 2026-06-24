@@ -98,14 +98,21 @@ export function tick(state: SimState): SimState {
 }
 
 export function makePayload(entry: LogEntry) {
+  const now = new Date();
+  const [h, m, s] = entry.ts.split(':').map(Number);
+  const date = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h || 0, m || 0, s || 0);
+  
+  const seedPort = 40000 + (entry.id * 199) % 9000;
+  const seedSession = (entry.id * 16777619).toString(16).padStart(8, '0').slice(-8);
+
   return {
-    timestamp:   new Date().toISOString(),
+    timestamp:   date.toISOString(),
     source_ip:   entry.ip,
-    source_port: 40000 + Math.floor(Math.random() * 9999),
+    source_port: seedPort,
     dest_port:   entry.port,
     protocol:    entry.p,
     event:       entry.ev.toLowerCase().replace(/[ —–]+/g, '_').replace(/[^a-z0-9_]/g, ''),
-    session_id:  Math.random().toString(16).substring(2, 10),
+    session_id:  seedSession,
     honeypot:    'HONEYPOT-ALPHA-01',
     status:      entry.st.toLowerCase(),
     severity:    entry.sev,

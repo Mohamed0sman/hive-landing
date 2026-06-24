@@ -28,3 +28,21 @@
 .contactVal { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--text-primary); letter-spacing: .01em; }
 
 .meta { font-family: var(--font-mono); font-size: 11px; color: #9fbace; letter-spacing: .18em; text-transform: uppercase; }
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); }
+}
+
+@media (max-width: 991px) {
+  .cta {
+    padding: 72px 24px;
+  }
+}
+
+@media (max-width: 580px) {
+  .contactCard {
+    width: 100%;
+  }
+}
+

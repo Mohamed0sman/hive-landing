@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { useCountUp } from '../../hooks/useCountUp';
 import styles from './Stats.module.css';
 

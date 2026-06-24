@@ -14,6 +14,22 @@
 .nodeDesc { font-size: 14px; line-height: 1.7; color: var(--text-primary); }
 
 .circuitWrap { background: #040a14; border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; margin-top: 52px; }
-.cirBar { background: var(--bg-navy); padding: 12px 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(51,65,85,.3); font-family: var(--font-mono); font-size: 12px; color: var(--cyan); letter-spacing: .2em; text-transform: uppercase; }
-.legend { display: flex; gap: 22px; margin-left: auto; font-size: 11px; letter-spacing: .08em; }
-.cirSvg { width: 100%; display: block; max-height: 420px; }
+.cirBar { background: var(--bg-navy); padding: 12px 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(51,65,85,.3); font-family: var(--font-mono); font-size: 12px; color: var(--cyan); letter-spacing: .2em; text-transform: uppercase; flex-wrap: wrap; }
+.legend { display: flex; gap: 22px; margin-left: auto; font-size: 11px; letter-spacing: .08em; flex-wrap: wrap; }
+.cirSvgContainer { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cirSvgContainer::-webkit-scrollbar { height: 4px; }
+.cirSvgContainer::-webkit-scrollbar-thumb { background: rgba(0, 200, 255, 0.25); border-radius: 2px; }
+.cirSvg { width: 100%; display: block; min-width: 900px; height: auto; max-height: 460px; }
+
+@media (max-width: 991px) {
+  .nodes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .legend {
+    margin-left: 0;
+    margin-top: 8px;
+    width: 100%;
+  }
+}
+
